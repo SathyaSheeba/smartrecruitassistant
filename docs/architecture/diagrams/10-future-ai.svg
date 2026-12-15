@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2a44"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1f2a44" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="560" fill="#f7f9fc"/>
+  <text x="40" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2a44">Future AI roadmap</text>
+  <rect x="40" y="80" width="240" height="100" rx="16" fill="#eef3ff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="160.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Now</text><text x="160.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Rules, ONNX rank, RAG chat, HR actions</text>
+
+  <rect x="320" y="80" width="240" height="100" rx="16" fill="#fff7ea" stroke="#ff9900" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="440.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Next</text><text x="440.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Stronger local model, better JD parser</text>
+
+  <rect x="600" y="80" width="220" height="100" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="710.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Later</text><text x="710.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Scheduler, outreach drafts, portal</text>
+
+  <rect x="860" y="80" width="200" height="100" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="960.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Always</text><text x="960.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Human hiring decision</text>
+
+  <rect x="40" y="240" width="320" height="120" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="200.0" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Resume Intelligence Agent</text><text x="200.0" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">parse, skill level, duplicate check</text>
+
+  <rect x="390" y="240" width="320" height="120" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Interview Copilot</text><text x="550.0" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">slot suggest, question bank, notes</text>
+
+  <rect x="740" y="240" width="320" height="120" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="900.0" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Follow-up Writer</text><text x="900.0" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">draft email, recruiter approves send</text>
+
+  <rect x="40" y="400" width="320" height="110" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="200.0" y="428" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Fairness Monitor</text><text x="200.0" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">score drift, protected-attribute audit</text>
+
+  <rect x="390" y="400" width="320" height="110" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="428" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Candidate Rediscovery</text><text x="550.0" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">past applicants for new roles</text>
+
+  <rect x="740" y="400" width="320" height="110" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="900.0" y="428" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Client Submission Agent</text><text x="900.0" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">shortlist pack for hiring managers</text>
+<line x1="280" y1="130" x2="320" y2="130" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="560" y1="130" x2="600" y2="130" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="820" y1="130" x2="860" y2="130" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

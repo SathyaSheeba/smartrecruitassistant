@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>LLD — end-to-end request design</title>
+  <style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #eef2f8; }
+.board {
+  width: 1920px;
+  min-height: 1280px;
+  padding: 36px 40px 32px;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255,153,0,0.16), transparent 28%),
+    linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
+  color: #1f2a44;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+.kicker { letter-spacing: 0.16em; text-transform: uppercase; font-size: 13px; color: #2f6bff; font-weight: 700; }
+h1 { margin: 6px 0 8px; font-size: 36px; letter-spacing: -0.03em; }
+.lead { margin: 0 0 22px; color: #4b5568; font-size: 16px; max-width: 1400px; }
+.row { display: grid; gap: 14px; }
+.lanes { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
+.lane { background: #fff; border: 1px solid #dbe3f0; border-radius: 18px; padding: 14px 16px; min-height: 86px; }
+.lane strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.lane span { color: #5b6478; font-size: 13px; line-height: 1.4; }
+.flow { grid-template-columns: repeat(5, 1fr); margin-bottom: 16px; }
+.step {
+  background: #fff;
+  border: 1.5px solid #2f6bff;
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  min-height: 132px;
+  position: relative;
+}
+.step .n {
+  display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+  background: #2f6bff; color: #fff; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; margin-bottom: 8px;
+}
+.step.hot { border-color: #ff9900; background: #fff8ee; }
+.step.hot .n { background: #ff9900; }
+.step h3 { margin: 0 0 6px; font-size: 16px; }
+.step p { margin: 0; color: #5b6478; font-size: 13px; line-height: 1.4; }
+.arrow-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: -6px 0 16px; }
+.arrow-row span { text-align: center; color: #1f2a44; font-size: 20px; font-weight: 700; }
+.panel { background: #fff; border: 1px solid #dbe3f0; border-radius: 20px; padding: 16px 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 18px; }
+.grid2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.chip {
+  background: #f4f7fd; border: 1px solid #dbe3f0; border-radius: 14px; padding: 12px 12px 10px;
+}
+.chip strong { display: block; margin-bottom: 4px; }
+.chip span { color: #5b6478; font-size: 13px; line-height: 1.4; }
+.return {
+  margin-top: 14px; background: #1f2a44; color: #fff; border-radius: 18px; padding: 14px 18px;
+  display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center;
+}
+.return b { color: #ffb84d; }
+.footer { margin-top: 14px; color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="kicker">Low-level design</div>
+    <h1>LLD — end-to-end request design</h1>
+    <p class="lead">LLD follows one request from the click or chat message to the database and back. Controllers stay thin. Services own rules. Repositories talk to MySQL through JPA.</p>
+    
+        <div class="row flow">
+          <div class="step hot"><div class="n">1</div><h3>UI event</h3><p>Click, form, file upload, or assistant question.</p></div>
+          <div class="step"><div class="n">2</div><h3>Axios + JWT</h3><p>Bearer token is attached. 401/403 clears the session.</p></div>
+          <div class="step"><div class="n">3</div><h3>JwtAuthFilter</h3><p>Spring Security accepts the token or login request.</p></div>
+          <div class="step"><div class="n">4</div><h3>Controller</h3><p>/api/v1 maps the route and validates the DTO.</p></div>
+          <div class="step hot"><div class="n">5</div><h3>Service</h3><p>Hiring rules, matching, assistant, screen or email.</p></div>
+        </div>
+        <div class="row flow">
+          <div class="step"><div class="n">6</div><h3>Branch</h3><p>Read list, write record, rank, RAG, or ask for confirmation.</p></div>
+          <div class="step"><div class="n">7</div><h3>Repository</h3><p>JPA loads or saves the entity. Flyway owns schema.</p></div>
+          <div class="step"><div class="n">8</div><h3>MySQL</h3><p>users, jobs, candidates, applications, interviews, follow-ups.</p></div>
+          <div class="step"><div class="n">9</div><h3>Side effects</h3><p>RAG rebuild, ONNX retrain, email outbox, activity log.</p></div>
+          <div class="step hot"><div class="n">10</div><h3>JSON reply</h3><p>DTO, match level, options or chat cards return to the UI.</p></div>
+        </div>
+        <div class="grid3">
+          <div class="panel">
+            <h2>Assistant LLD</h2>
+            <div class="chip"><strong>HR desk first</strong><span>Match levels, schedule, when, follow-ups, stage moves and help are deterministic.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Confirm writes</strong><span>Yes or can you schedule runs the pending interview, stage or email action.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>RAG + LLM last</strong><span>Open questions retrieve hiring chunks, then Ollama or OpenAI answers.</span></div>
+          </div>
+          <div class="panel">
+            <h2>Matching LLD</h2>
+            <div class="chip"><strong>Rule score</strong><span>Skills 60, experience 25, location 15.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>ONNX probability</strong><span>Eight features feed the logistic shortlist model.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Final rank</strong><span>70% rule score + 30% model probability. STRONG ≥ 75, REVIEW ≥ 55.</span></div>
+          </div>
+          <div class="panel">
+            <h2>Write LLD</h2>
+            <div class="chip"><strong>InterviewService</strong><span>Schedule moves the application to INTERVIEW after confirm.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>ApplicationService</strong><span>Shortlist, select, reject and stage history.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Email / screen</strong><span>Consent check, local outbox or SMTP, typed JD evaluation.</span></div>
+          </div>
+        </div>
+        <div class="return"><b>Return path</b><span>The same hiring services used by the screens also serve the assistant. The UI shows the new record, match level or confirmation chips.</span></div>
+        
+    <div class="footer">SmartRecruitAssistant · end-to-end architecture design · 14 December 2026</div>
+  </div>
+</body>
+</html>

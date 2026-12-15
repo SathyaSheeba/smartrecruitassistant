@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2a44"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1f2a44" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="700" fill="#f7f9fc"/>
+  <text x="40" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2a44">Backend architecture</text>
+  <rect x="40" y="70" width="1020" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Controllers</text><text x="550.0" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Auth, Jobs, Candidates, Pipeline, Interviews, Email, Initial Screen, Assistant</text>
+
+  <rect x="40" y="170" width="240" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="160.0" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Auth + JWT</text><text x="160.0" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">BCrypt, roles</text>
+
+  <rect x="300" y="170" width="240" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="420.0" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Hiring services</text><text x="420.0" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">jobs, people, pipeline</text>
+
+  <rect x="560" y="170" width="240" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="680.0" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Matching</text><text x="680.0" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">rules + ONNX</text>
+
+  <rect x="820" y="170" width="240" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="940.0" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Assistant</text><text x="940.0" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">HR desk + RAG</text>
+
+  <rect x="40" y="300" width="240" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="160.0" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Initial Screen Agent</text><text x="160.0" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">typed JD interview</text>
+
+  <rect x="300" y="300" width="240" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="420.0" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Email Assistant</text><text x="420.0" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">consent + invite</text>
+
+  <rect x="560" y="300" width="240" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="680.0" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Model trainer</text><text x="680.0" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">retrain on change</text>
+
+  <rect x="820" y="300" width="240" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="940.0" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">LLM gateway</text><text x="940.0" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Ollama / OpenAI</text>
+
+  <rect x="40" y="430" width="500" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="290.0" y="458" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Repositories / JPA / Flyway</text><text x="290.0" y="478" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">MySQL schema V1 to V4</text>
+
+  <rect x="560" y="430" width="500" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="810.0" y="458" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Schedulers + events</text><text x="810.0" y="478" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">overdue follow-ups, model refresh</text>
+
+  <rect x="40" y="560" width="1020" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="588" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Cross-cutting</text><text x="550.0" y="608" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">validation, CORS, activity log, OpenAPI, 5 MB upload limit</text>
+<line x1="550" y1="140" x2="550" y2="170" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="420" y1="260" x2="420" y2="300" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="680" y1="260" x2="680" y2="300" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="940" y1="260" x2="940" y2="300" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="290" y1="390" x2="290" y2="430" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="810" y1="390" x2="810" y2="430" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

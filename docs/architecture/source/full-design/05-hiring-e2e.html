@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Hiring workflow — end-to-end design</title>
+  <style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #eef2f8; }
+.board {
+  width: 1920px;
+  min-height: 1280px;
+  padding: 36px 40px 32px;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255,153,0,0.16), transparent 28%),
+    linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
+  color: #1f2a44;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+.kicker { letter-spacing: 0.16em; text-transform: uppercase; font-size: 13px; color: #2f6bff; font-weight: 700; }
+h1 { margin: 6px 0 8px; font-size: 36px; letter-spacing: -0.03em; }
+.lead { margin: 0 0 22px; color: #4b5568; font-size: 16px; max-width: 1400px; }
+.row { display: grid; gap: 14px; }
+.lanes { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
+.lane { background: #fff; border: 1px solid #dbe3f0; border-radius: 18px; padding: 14px 16px; min-height: 86px; }
+.lane strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.lane span { color: #5b6478; font-size: 13px; line-height: 1.4; }
+.flow { grid-template-columns: repeat(5, 1fr); margin-bottom: 16px; }
+.step {
+  background: #fff;
+  border: 1.5px solid #2f6bff;
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  min-height: 132px;
+  position: relative;
+}
+.step .n {
+  display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+  background: #2f6bff; color: #fff; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; margin-bottom: 8px;
+}
+.step.hot { border-color: #ff9900; background: #fff8ee; }
+.step.hot .n { background: #ff9900; }
+.step h3 { margin: 0 0 6px; font-size: 16px; }
+.step p { margin: 0; color: #5b6478; font-size: 13px; line-height: 1.4; }
+.arrow-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: -6px 0 16px; }
+.arrow-row span { text-align: center; color: #1f2a44; font-size: 20px; font-weight: 700; }
+.panel { background: #fff; border: 1px solid #dbe3f0; border-radius: 20px; padding: 16px 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 18px; }
+.grid2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.chip {
+  background: #f4f7fd; border: 1px solid #dbe3f0; border-radius: 14px; padding: 12px 12px 10px;
+}
+.chip strong { display: block; margin-bottom: 4px; }
+.chip span { color: #5b6478; font-size: 13px; line-height: 1.4; }
+.return {
+  margin-top: 14px; background: #1f2a44; color: #fff; border-radius: 18px; padding: 14px 18px;
+  display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center;
+}
+.return b { color: #ffb84d; }
+.footer { margin-top: 14px; color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="kicker">Recruiting loop</div>
+    <h1>Hiring workflow — end-to-end design</h1>
+    <p class="lead">This is the full recruiter day: post a role, source people, rank fit, screen, interview, then make the human decision. Follow-ups and insights keep the same records moving.</p>
+    
+        <div class="row flow">
+          <div class="step hot"><div class="n">1</div><h3>Job</h3><p>Create or ask the assistant to post the role and JD.</p></div>
+          <div class="step"><div class="n">2</div><h3>Source</h3><p>Add a candidate or upload a resume. Consent is stored.</p></div>
+          <div class="step"><div class="n">3</div><h3>Match</h3><p>Every active candidate gets STRONG, REVIEW or WEAK.</p></div>
+          <div class="step"><div class="n">4</div><h3>Screen</h3><p>Email invite, then Initial Screen typed JD answers.</p></div>
+          <div class="step hot"><div class="n">5</div><h3>Interview</h3><p>Schedule after confirm. Pipeline moves to Interview.</p></div>
+        </div>
+        <div class="row flow">
+          <div class="step"><div class="n">6</div><h3>Feedback</h3><p>Round notes and rating stay on the interview.</p></div>
+          <div class="step"><div class="n">7</div><h3>Decision</h3><p>Recruiter selects or rejects. The model does not.</p></div>
+          <div class="step"><div class="n">8</div><h3>Follow-up</h3><p>Create, list overdue, complete from UI or assistant.</p></div>
+          <div class="step"><div class="n">9</div><h3>Insights</h3><p>Drop-off, analytics and model status.</p></div>
+          <div class="step hot"><div class="n">10</div><h3>Learn</h3><p>Hiring outcomes retrain ONNX in Java and reload it.</p></div>
+        </div>
+        <div class="grid3">
+          <div class="panel">
+            <h2>UI surfaces</h2>
+            <div class="chip"><strong>Jobs, candidates, matching, pipeline</strong><span>The recruiter can do every step without the assistant.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Assistant</strong><span>Same steps from chat, with confirmation before a write.</span></div>
+          </div>
+          <div class="panel">
+            <h2>API surfaces</h2>
+            <div class="chip"><strong>Domain services</strong><span>Job, candidate, matching, application, interview, follow-up, email, screen.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>One record set</strong><span>UI and assistant write the same MySQL tables.</span></div>
+          </div>
+          <div class="panel">
+            <h2>Decision rule</h2>
+            <div class="chip"><strong>Models rank</strong><span>Explainable skills, experience, location and ONNX probability.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>People decide</strong><span>Select, reject, send and hire stay with the recruiter.</span></div>
+          </div>
+        </div>
+        <div class="return"><b>Return path</b><span>Each step writes the application or interview, then the dashboard, pipeline and assistant read that same live state.</span></div>
+        
+    <div class="footer">SmartRecruitAssistant · end-to-end architecture design · 14 December 2026</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:smartrecruit;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+app:
+  jwt:
+    secret: smart-recruit-assistant-test-secret-key-32bytes
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: http://localhost:5173
+  upload-dir: target/test-uploads
+  matching:
+    skill-weight: 0.60
+    experience-weight: 0.25
+    location-weight: 0.15
+    ml-blend: 0.30
+  mail:
+    enabled: true
+    from: noreply@smartrecruit.local
+    smtp-host: ""
+  llm:
+    enabled: false
+    provider: auto
+
+logging:
+  level:
+    com.smartrecruitassistant: WARN

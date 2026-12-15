@@ -1,0 +1,15 @@
+ml/.venv/
+backend/target/
+frontend/node_modules/
+frontend/dist/
+uploads/resumes/*
+!uploads/resumes/.gitkeep
+.idea/
+*.iml
+.DS_Store
+.env
+*.log
+.local-run/
+backend/logs/
+backend/data/
+data/

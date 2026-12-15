@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2a44"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1f2a44" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="620" fill="#f7f9fc"/>
+  <text x="40" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2a44">Data model — core hiring entities</text>
+  <rect x="40" y="80" width="180" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="130.0" y="120.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">users</text>
+
+  <rect x="260" y="80" width="180" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="350.0" y="120.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">jobs</text>
+
+  <rect x="480" y="80" width="180" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="570.0" y="120.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">candidates</text>
+
+  <rect x="700" y="80" width="180" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="790.0" y="120.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">skills</text>
+
+  <rect x="40" y="210" width="180" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="130.0" y="250.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">job_skills</text>
+
+  <rect x="260" y="210" width="180" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="350.0" y="250.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">candidate_skills</text>
+
+  <rect x="480" y="210" width="220" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="590.0" y="250.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">applications</text>
+
+  <rect x="740" y="210" width="280" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="880.0" y="250.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">application_status_history</text>
+
+  <rect x="40" y="340" width="160" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="120.0" y="380.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">interviews</text>
+
+  <rect x="220" y="340" width="160" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="300.0" y="380.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">follow_ups</text>
+
+  <rect x="400" y="340" width="160" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="480.0" y="380.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">email_messages</text>
+
+  <rect x="580" y="340" width="200" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="680.0" y="380.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">initial_screen_sessions</text>
+
+  <rect x="800" y="340" width="220" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="910.0" y="380.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">initial_screen_questions</text>
+
+  <rect x="40" y="470" width="1020" height="100" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="498" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Rules</text><text x="550.0" y="518" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Unique candidate email. Unique candidate + job application. Skills normalized. Flyway owns schema through V4. Hibernate validates.</text>
+<line x1="350" y1="150" x2="130" y2="210" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="570" y1="150" x2="350" y2="210" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="350" y1="150" x2="590" y2="210" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="570" y1="150" x2="590" y2="210" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="590" y1="280" x2="130" y2="340" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="590" y1="280" x2="350" y2="340" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

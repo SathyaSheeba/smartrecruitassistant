@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2a44"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1f2a44" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="620" fill="#f7f9fc"/>
+  <text x="40" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2a44">Start here — where the UI and API run</text>
+  <rect x="40" y="80" width="240" height="100" rx="16" fill="#fff7ea" stroke="#ff9900" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="160.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">1. Database</text><text x="160.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">MySQL :3306</text>
+
+  <rect x="320" y="80" width="240" height="100" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="440.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">2. Backend API</text><text x="440.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">backend/  :8080 or :8088</text>
+
+  <rect x="600" y="80" width="240" height="100" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="720.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">3. UI</text><text x="720.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">frontend/  :5173 or :5174</text>
+
+  <rect x="880" y="80" width="180" height="100" rx="16" fill="#eef3ff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="970.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">4. Browser</text><text x="970.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">open the UI URL</text>
+
+  <rect x="40" y="230" width="500" height="140" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="290.0" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">UI folder</text><text x="290.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">frontend/  React screens, login, jobs, candidates, assistant</text>
+
+  <rect x="560" y="230" width="500" height="140" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="810.0" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Backend folder</text><text x="810.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">backend/  Spring Boot API, matching, MySQL writes</text>
+
+  <rect x="40" y="410" width="1020" height="150" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Open the UI, not the API port</text><text x="550.0" y="458" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">UI talks to /api. Login: alea@smartrecruit.local / Password123!. Architecture page shows HLD, LLD, UI and backend diagrams.</text>
+<line x1="280" y1="130" x2="320" y2="130" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="560" y1="130" x2="600" y2="130" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="840" y1="130" x2="880" y2="130" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

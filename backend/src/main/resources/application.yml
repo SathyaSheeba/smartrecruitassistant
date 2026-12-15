@@ -1,0 +1,66 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smart-recruit-assistant
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/smart_recruit_assistant?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${MYSQL_USER:smartrecruit}
+    password: ${MYSQL_PASSWORD:smartrecruit}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:smart-recruit-assistant-local-demo-secret-key-32b}
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://localhost:5174,http://127.0.0.1:5174}
+  upload-dir: ${UPLOAD_DIR:../uploads/resumes}
+  matching:
+    skill-weight: 0.60
+    experience-weight: 0.25
+    location-weight: 0.15
+    ml-blend: 0.30
+  mail:
+    enabled: ${MAIL_ENABLED:true}
+    from: ${MAIL_FROM:noreply@smartrecruit.local}
+    smtp-host: ${MAIL_HOST:}
+    smtp-port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    start-tls: ${MAIL_STARTTLS:true}
+  llm:
+    enabled: ${LLM_ENABLED:true}
+    provider: ${LLM_PROVIDER:auto}
+    api-key: ${OPENAI_API_KEY:}
+    openai-base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+    ollama-base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+    chat-model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+    ollama-chat-model: ${OLLAMA_CHAT_MODEL:llama3.2:1b}
+    embedding-model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+    timeout-seconds: 90
+    retrieve-count: 6
+
+springdoc:
+  api-docs:
+    path: /api/v1/docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.smartrecruitassistant: INFO

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>HLD — end-to-end system design</title>
+  <style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #eef2f8; }
+.board {
+  width: 1920px;
+  min-height: 1280px;
+  padding: 36px 40px 32px;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255,153,0,0.16), transparent 28%),
+    linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
+  color: #1f2a44;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+.kicker { letter-spacing: 0.16em; text-transform: uppercase; font-size: 13px; color: #2f6bff; font-weight: 700; }
+h1 { margin: 6px 0 8px; font-size: 36px; letter-spacing: -0.03em; }
+.lead { margin: 0 0 22px; color: #4b5568; font-size: 16px; max-width: 1400px; }
+.row { display: grid; gap: 14px; }
+.lanes { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
+.lane { background: #fff; border: 1px solid #dbe3f0; border-radius: 18px; padding: 14px 16px; min-height: 86px; }
+.lane strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.lane span { color: #5b6478; font-size: 13px; line-height: 1.4; }
+.flow { grid-template-columns: repeat(5, 1fr); margin-bottom: 16px; }
+.step {
+  background: #fff;
+  border: 1.5px solid #2f6bff;
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  min-height: 132px;
+  position: relative;
+}
+.step .n {
+  display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+  background: #2f6bff; color: #fff; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; margin-bottom: 8px;
+}
+.step.hot { border-color: #ff9900; background: #fff8ee; }
+.step.hot .n { background: #ff9900; }
+.step h3 { margin: 0 0 6px; font-size: 16px; }
+.step p { margin: 0; color: #5b6478; font-size: 13px; line-height: 1.4; }
+.arrow-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: -6px 0 16px; }
+.arrow-row span { text-align: center; color: #1f2a44; font-size: 20px; font-weight: 700; }
+.panel { background: #fff; border: 1px solid #dbe3f0; border-radius: 20px; padding: 16px 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 18px; }
+.grid2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.chip {
+  background: #f4f7fd; border: 1px solid #dbe3f0; border-radius: 14px; padding: 12px 12px 10px;
+}
+.chip strong { display: block; margin-bottom: 4px; }
+.chip span { color: #5b6478; font-size: 13px; line-height: 1.4; }
+.return {
+  margin-top: 14px; background: #1f2a44; color: #fff; border-radius: 18px; padding: 14px 18px;
+  display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center;
+}
+.return b { color: #ffb84d; }
+.footer { margin-top: 14px; color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="kicker">High-level design</div>
+    <h1>HLD — end-to-end system design</h1>
+    <p class="lead">HLD shows who uses the product, which programs run, and where data lives. The recruiter stays in the browser. Spring Boot owns the hiring workflow. Ranking models suggest. People decide.</p>
+    
+        <div class="row lanes">
+          <div class="lane"><strong>People</strong><span>Recruiter and admin sign in, review matches, and make the hiring decision.</span></div>
+          <div class="lane"><strong>UI runtime</strong><span>React + Vite on 5173/5174. Pages, chat, charts, JWT session.</span></div>
+          <div class="lane"><strong>API runtime</strong><span>Java 21 Spring Boot on 8080/8088. Controllers, services, ONNX, RAG.</span></div>
+          <div class="lane"><strong>Stores</strong><span>MySQL, resume files, optional Ollama or OpenAI.</span></div>
+        </div>
+        <div class="row flow">
+          <div class="step hot"><div class="n">1</div><h3>Recruiter</h3><p>Opens the UI and signs in with the demo recruiter account.</p></div>
+          <div class="step"><div class="n">2</div><h3>React UI</h3><p>Shows jobs, candidates, pipeline, interviews, assistant and architecture.</p></div>
+          <div class="step"><div class="n">3</div><h3>JWT API</h3><p>/api/v1 checks the token, then runs hiring services.</p></div>
+          <div class="step"><div class="n">4</div><h3>Match + AI</h3><p>Rules 60/25/15, ONNX rank, RAG, HR desk, initial screen.</p></div>
+          <div class="step hot"><div class="n">5</div><h3>MySQL + files</h3><p>Saves jobs, people, stages, interviews, emails and resumes.</p></div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h2>End-to-end hiring path</h2>
+            <div class="grid3">
+              <div class="chip"><strong>Post a job</strong><span>UI or assistant saves an OPEN job with the server date.</span></div>
+              <div class="chip"><strong>Add candidates</strong><span>Resume upload or form. Consent is stored with the profile.</span></div>
+              <div class="chip"><strong>Rank fit</strong><span>MatchingService scores every active candidate for the role.</span></div>
+              <div class="chip"><strong>Screen</strong><span>Email assistant and Initial Screen run the JD interview.</span></div>
+              <div class="chip"><strong>Interview</strong><span>Schedule, notes and feedback stay on the application.</span></div>
+              <div class="chip"><strong>Decide</strong><span>Select or reject. Follow-ups and insights keep the queue moving.</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>HLD boundaries</h2>
+            <div class="chip"><strong>UI never writes MySQL</strong><span>Every change goes through the API.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Java owns rules</strong><span>Python is optional and offline. ONNX runs inside Spring Boot.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Assistant is an HR desk</strong><span>It lists, schedules and screens after confirmation. It does not hire.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Clock is the server</strong><span>Dates, posted jobs and “today” answers use the API clock.</span></div>
+          </div>
+        </div>
+        <div class="return"><b>Return path</b><span>MySQL and model results go back through Spring Boot as JSON. The UI redraws the same hiring record the recruiter is looking at.</span></div>
+        
+    <div class="footer">SmartRecruitAssistant · end-to-end architecture design · 14 December 2026</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Backend architecture — end-to-end design</title>
+  <style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #eef2f8; }
+.board {
+  width: 1920px;
+  min-height: 1280px;
+  padding: 36px 40px 32px;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255,153,0,0.16), transparent 28%),
+    linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
+  color: #1f2a44;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+.kicker { letter-spacing: 0.16em; text-transform: uppercase; font-size: 13px; color: #2f6bff; font-weight: 700; }
+h1 { margin: 6px 0 8px; font-size: 36px; letter-spacing: -0.03em; }
+.lead { margin: 0 0 22px; color: #4b5568; font-size: 16px; max-width: 1400px; }
+.row { display: grid; gap: 14px; }
+.lanes { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
+.lane { background: #fff; border: 1px solid #dbe3f0; border-radius: 18px; padding: 14px 16px; min-height: 86px; }
+.lane strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.lane span { color: #5b6478; font-size: 13px; line-height: 1.4; }
+.flow { grid-template-columns: repeat(5, 1fr); margin-bottom: 16px; }
+.step {
+  background: #fff;
+  border: 1.5px solid #2f6bff;
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  min-height: 132px;
+  position: relative;
+}
+.step .n {
+  display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+  background: #2f6bff; color: #fff; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; margin-bottom: 8px;
+}
+.step.hot { border-color: #ff9900; background: #fff8ee; }
+.step.hot .n { background: #ff9900; }
+.step h3 { margin: 0 0 6px; font-size: 16px; }
+.step p { margin: 0; color: #5b6478; font-size: 13px; line-height: 1.4; }
+.arrow-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: -6px 0 16px; }
+.arrow-row span { text-align: center; color: #1f2a44; font-size: 20px; font-weight: 700; }
+.panel { background: #fff; border: 1px solid #dbe3f0; border-radius: 20px; padding: 16px 18px; }
+.panel h2 { margin: 0 0 12px; font-size: 18px; }
+.grid2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.chip {
+  background: #f4f7fd; border: 1px solid #dbe3f0; border-radius: 14px; padding: 12px 12px 10px;
+}
+.chip strong { display: block; margin-bottom: 4px; }
+.chip span { color: #5b6478; font-size: 13px; line-height: 1.4; }
+.return {
+  margin-top: 14px; background: #1f2a44; color: #fff; border-radius: 18px; padding: 14px 18px;
+  display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center;
+}
+.return b { color: #ffb84d; }
+.footer { margin-top: 14px; color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="kicker">Spring Boot API</div>
+    <h1>Backend architecture — end-to-end design</h1>
+    <p class="lead">The backend is the Java server in backend/. It authenticates the recruiter, runs hiring services, ranks candidates, talks to MySQL, and returns JSON to the UI.</p>
+    
+        <div class="row lanes">
+          <div class="lane"><strong>Edge</strong><span>CORS, JWT filter, 5 MB upload limit, OpenAPI / Swagger.</span></div>
+          <div class="lane"><strong>Controllers</strong><span>Auth, jobs, candidates, pipeline, interviews, email, screen, assistant.</span></div>
+          <div class="lane"><strong>Services</strong><span>Hiring rules, matching, resume extract, RAG, LLM, retrain.</span></div>
+          <div class="lane"><strong>Persistence</strong><span>JPA repositories, Flyway V1–V4, MySQL, resume folder.</span></div>
+        </div>
+        <div class="row flow">
+          <div class="step hot"><div class="n">1</div><h3>HTTP in</h3><p>UI or Swagger hits /api/v1 on 8080 or 8088.</p></div>
+          <div class="step"><div class="n">2</div><h3>Security</h3><p>BCrypt login issues JWT. Later calls need the bearer token.</p></div>
+          <div class="step"><div class="n">3</div><h3>Controller</h3><p>Validates input and chooses the service.</p></div>
+          <div class="step"><div class="n">4</div><h3>Domain service</h3><p>Job, candidate, match, interview, follow-up, assistant.</p></div>
+          <div class="step hot"><div class="n">5</div><h3>Store + model</h3><p>MySQL, files, ONNX Runtime, RAG index, optional LLM.</p></div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h2>Service map</h2>
+            <div class="grid3">
+              <div class="chip"><strong>AuthService</strong><span>Login and JWT.</span></div>
+              <div class="chip"><strong>JobService</strong><span>Post, close, hold, reopen.</span></div>
+              <div class="chip"><strong>CandidateService</strong><span>Profiles, search, consent.</span></div>
+              <div class="chip"><strong>ResumeService</strong><span>PDF, DOCX, TXT extract.</span></div>
+              <div class="chip"><strong>MatchingService</strong><span>preview and ranked fit.</span></div>
+              <div class="chip"><strong>ApplicationService</strong><span>Pipeline stages.</span></div>
+              <div class="chip"><strong>InterviewService</strong><span>Schedule and feedback.</span></div>
+              <div class="chip"><strong>FollowUpService</strong><span>Create, overdue, complete.</span></div>
+              <div class="chip"><strong>AssistantService</strong><span>HR desk, RAG, confirm.</span></div>
+              <div class="chip"><strong>EmailAssistant</strong><span>Invite after validation.</span></div>
+              <div class="chip"><strong>InitialScreenAgent</strong><span>Typed JD evaluation.</span></div>
+              <div class="chip"><strong>ModelTraining</strong><span>Retrain ONNX on change.</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Backend return and guards</h2>
+            <div class="chip"><strong>JSON contract</strong><span>DTOs for lists, match levels, assistant answer, items and options.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Schedulers</strong><span>Overdue follow-ups become visible without a manual refresh job.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Mail</strong><span>SMTP if MAIL_HOST is set, otherwise LOCAL_OUTBOX.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Human gate</strong><span>The API can rank and draft. It does not select or reject on its own.</span></div>
+            <div class="chip" style="margin-top:10px"><strong>Start</strong><span>mvn spring-boot:run from backend/. Swagger is /swagger-ui.html.</span></div>
+          </div>
+        </div>
+        <div class="return"><b>Return path</b><span>Controller serializes the service result. The UI receives JSON and paints the hiring screen. Errors stay as HTTP status plus a message.</span></div>
+        
+    <div class="footer">SmartRecruitAssistant · end-to-end architecture design · 14 December 2026</div>
+  </div>
+</body>
+</html>

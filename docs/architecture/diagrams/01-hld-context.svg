@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2a44"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1f2a44" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="560" fill="#f7f9fc"/>
+  <text x="40" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2a44">HLD — System context</text>
+  <rect x="40" y="80" width="240" height="90" rx="16" fill="#fff7ea" stroke="#ff9900" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="160.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Recruiter / Admin</text><text x="160.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Hiring decisions stay human</text>
+
+  <rect x="430" y="80" width="260" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="560.0" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">SmartRecruitAssistant</text><text x="560.0" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">ATS + recruiting copilot</text>
+
+  <rect x="820" y="70" width="240" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="940.0" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">MySQL 8</text><text x="940.0" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Hiring records</text>
+
+  <rect x="820" y="160" width="240" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="940.0" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Resume store</text><text x="940.0" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">PDF / DOCX / TXT</text>
+
+  <rect x="820" y="250" width="240" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="940.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Ollama or OpenAI</text><text x="940.0" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Optional chat LLM</text>
+
+  <rect x="40" y="250" width="240" height="90" rx="16" fill="#eef3ff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="160.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">ONNX Runtime</text><text x="160.0" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">In-process ranking model</text>
+
+  <rect x="430" y="250" width="260" height="90" rx="16" fill="#eef3ff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="560.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">RAG index</text><text x="560.0" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Live jobs, candidates, interviews</text>
+
+  <rect x="40" y="400" width="1020" height="110" rx="16" fill="#ffffff" stroke="#1f2a44" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="428" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Hiring operating loop</text><text x="550.0" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Post jobs  ·  source candidates  ·  match  ·  screen  ·  interview  ·  follow up  ·  select</text>
+<line x1="280" y1="125" x2="430" y2="125" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><text x="355.0" y="117.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6478">JWT UI</text><line x1="690" y1="110" x2="820" y2="105" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><text x="755.0" y="99.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6478">JPA</text><line x1="690" y1="140" x2="820" y2="185" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><text x="755.0" y="154.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6478">files</text><line x1="690" y1="160" x2="820" y2="275" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><text x="755.0" y="209.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6478">chat</text><line x1="280" y1="295" x2="430" y2="295" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><text x="355.0" y="287.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6478">rank</text><line x1="560" y1="170" x2="560" y2="250" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><text x="560.0" y="202.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6478">retrieve</text>
+</svg>

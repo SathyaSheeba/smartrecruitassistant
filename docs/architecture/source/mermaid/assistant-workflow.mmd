@@ -1,0 +1,8 @@
+flowchart TD
+  Message[Recruiter message or file] --> Router[AssistantService]
+  Router --> Direct[Greeting, date, lists, complete job post]
+  Router --> Options[Ask with options when unclear]
+  Router --> RAG[Retrieve hiring context]
+  RAG --> LLM[Short grounded answer]
+  Options --> Write[Domain services write MySQL]
+  Direct --> UI[Chat cards, charts, next actions]

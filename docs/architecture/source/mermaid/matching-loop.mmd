@@ -1,0 +1,10 @@
+flowchart LR
+  Profile[Job and candidate] --> Rules[RuleBasedMatcher]
+  Rules --> Features[Eight features]
+  Features --> Model[ONNX logistic model]
+  Rules --> Rank[70/30 final rank]
+  Model --> Rank
+  Rank --> Human[Recruiter decision]
+  Human --> Feedback[match_feedback]
+  Feedback --> Retrain[Java retrainer]
+  Retrain --> Model

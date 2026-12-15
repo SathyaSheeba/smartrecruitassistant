@@ -1,0 +1,8 @@
+flowchart LR
+  Recruiter --> UI[React UI]
+  UI --> API[Spring Boot API]
+  API --> DB[(MySQL)]
+  API --> Files[Resume store]
+  API --> ONNX[ONNX Runtime]
+  API --> RAG[RAG index]
+  RAG --> LLM[Ollama or OpenAI]

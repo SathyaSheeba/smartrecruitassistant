@@ -1,0 +1,42 @@
+{
+  "rows": 1200,
+  "train_rows": 900,
+  "test_rows": 300,
+  "precision": 0.8594,
+  "recall": 0.873,
+  "f1": 0.8661,
+  "confusion_matrix": [
+    [
+      156,
+      18
+    ],
+    [
+      16,
+      110
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n           0       0.91      0.90      0.90       174\n           1       0.86      0.87      0.87       126\n\n    accuracy                           0.89       300\n   macro avg       0.88      0.88      0.88       300\nweighted avg       0.89      0.89      0.89       300\n",
+  "feature_columns": [
+    "skill_overlap",
+    "required_coverage",
+    "experience_fit",
+    "location_match",
+    "recency_score",
+    "rejection_pressure",
+    "interview_history",
+    "prior_selected"
+  ],
+  "positive_label": "shortlisted_or_selected",
+  "data_note": "Synthetic recruiter-style labels. Not real hiring outcomes.",
+  "coefficients": [
+    3.572404384613037,
+    5.372020721435547,
+    2.3381803035736084,
+    1.989527702331543,
+    1.189782977104187,
+    -1.5731528997421265,
+    1.3881255388259888,
+    1.1254255771636963
+  ],
+  "intercept": -8.151079177856445
+}

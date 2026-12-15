@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2a44"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1f2a44" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="560" fill="#f7f9fc"/>
+  <text x="40" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2a44">LLD — basic request path</text>
+  <rect x="40" y="90" width="180" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="130.0" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">UI click</text><text x="130.0" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">or chat question</text>
+
+  <rect x="260" y="90" width="200" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="360.0" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Controller</text><text x="360.0" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">HTTP /api/v1</text>
+
+  <rect x="500" y="90" width="200" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="600.0" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Service</text><text x="600.0" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">hiring rules</text>
+
+  <rect x="740" y="90" width="150" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="815.0" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Repository</text><text x="815.0" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">JPA</text>
+
+  <rect x="920" y="90" width="140" height="90" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="990.0" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">MySQL</text><text x="990.0" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">tables</text>
+
+  <rect x="40" y="250" width="320" height="110" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="200.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Assistant LLD</text><text x="200.0" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">HR desk answers first, then RAG/LLM</text>
+
+  <rect x="390" y="250" width="320" height="110" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Matching LLD</text><text x="550.0" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">skills 60, experience 25, location 15, then ONNX</text>
+
+  <rect x="740" y="250" width="320" height="110" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="900.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Write LLD</text><text x="900.0" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">schedule, stage, email only after confirm</text>
+
+  <rect x="40" y="410" width="1020" height="100" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">LLD meaning</text><text x="550.0" y="458" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">The detailed path inside one request: screen to API to service to database, then a JSON answer back to the UI.</text>
+<line x1="220" y1="135" x2="260" y2="135" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="460" y1="135" x2="500" y2="135" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="700" y1="135" x2="740" y2="135" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="890" y1="135" x2="920" y2="135" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

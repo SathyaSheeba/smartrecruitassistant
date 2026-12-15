@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>SmartRecruitAssistant Architecture</title>
+  <style>
+    @page { size: A4; margin: 16mm 14mm 18mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #1f2a44; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; background: #fff; }
+    h1, h2, h3 { margin: 0 0 10px; letter-spacing: -0.02em; }
+    p, li { line-height: 1.5; }
+    .cover { min-height: 250mm; padding: 28mm 8mm; background: linear-gradient(160deg, #1f2a44 0%, #2f6bff 72%, #ff9900 140%); color: #fff; page-break-after: always; }
+    .kicker { letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; opacity: 0.8; }
+    .cover h1 { font-size: 42px; margin-top: 18px; }
+    .cover p { max-width: 620px; font-size: 16px; }
+    .meta { margin-top: 48px; display: grid; gap: 8px; font-size: 14px; }
+    h2 { font-size: 24px; margin-top: 8px; }
+    h3 { font-size: 16px; margin-top: 18px; }
+    .section { page-break-before: always; }
+    .lead { color: #4b5568; }
+    img.diagram { width: 100%; border: 1px solid #e7eaef; border-radius: 12px; margin: 12px 0 8px; background: #f7f9fc; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 12.5px; }
+    th, td { border: 1px solid #e7eaef; padding: 8px 9px; text-align: left; vertical-align: top; }
+    th { background: #eef3ff; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef3ff; color: #2f6bff; font-size: 11px; }
+    .ok { background: #e8f8ee; color: #15803d; }
+    .partial { background: #fff4e5; color: #c45500; }
+    .plan { background: #f3f5f9; color: #4b5568; }
+    .note { background: #f7f9fc; border-left: 4px solid #2f6bff; padding: 10px 12px; margin: 12px 0; }
+    .footer { margin-top: 24px; color: #6b7280; font-size: 11px; }
+    ul { padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="kicker">Architecture dossier</div>
+    <h1>SmartRecruitAssistant</h1>
+    <p>High-level design, low-level design, UI and backend architecture, hiring workflows, current Recruit CRM feature coverage, and the AI roadmap.</p>
+    <div class="meta">
+      <div>Document type: HLD + LLD + operating model</div>
+      <div>Audience: recruiters, engineers, reviewers</div>
+      <div>Runtime: React, Spring Boot, MySQL, ONNX Runtime, optional Ollama</div>
+      <div>Classification: internal product architecture</div>
+      <div>Date: 14 December 2026</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Executive summary</h2>
+    <p class="lead">SmartRecruitAssistant is a laptop-runnable recruitment CRM and applicant tracking workspace. Recruiters manage jobs, candidates, interviews and follow-ups from a React console. Spring Boot owns the hiring workflow, explainable matching, resume extraction, RAG retrieval and assistant actions. Ranking models suggest. People decide.</p>
+    <div class="note">The assistant can greet, answer the live date, fetch lists, post a job, upload a JD or resume, compare role fit, create follow-ups, and ask with options when a hiring choice is incomplete. It does not hire or reject anyone on its own.</div>
+    <h3>Contents</h3>
+    <ol>
+      <li>Start here: UI folder, backend folder, ports</li>
+      <li>Current Recruit CRM feature coverage</li>
+      <li>High-level design</li>
+      <li>UI architecture</li>
+      <li>Backend architecture</li>
+      <li>Low-level design</li>
+      <li>Hiring and assistant workflows</li>
+      <li>Data, security and runtime</li>
+      <li>Future AI plan</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>2. Recruit CRM feature coverage</h2>
+    <p>Recruit CRM is a commercial ATS + CRM used here as the feature benchmark. The table records what this product already supports, what is partial, and what belongs on the roadmap.</p>
+    <table>
+      <thead><tr><th>Capability</th><th>SmartRecruitAssistant today</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Recruiter workspace and login</td><td>JWT login, recruiter and admin demo users, protected routes</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>Jobs / requisitions</td><td>Create, list, open, close, required and preferred skills, posted date</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>Candidate database</td><td>Create, search, filter, consent, profile, skill list</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>Resume parsing</td><td>PDF, DOCX and TXT extraction with recruiter review</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>AI matching</td><td>Explainable rule score plus ONNX shortlist probability</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>Pipeline</td><td>Applied, screening, shortlisted, interview, selected, rejected</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>Interviews</td><td>Schedule, round name, cancel, feedback and rating</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>Follow-ups</td><td>Create, overdue detection, complete, assistant create/complete</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>Analytics and insights</td><td>Dashboard KPIs, drop-off, ECharts, model status</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>AI assistant</td><td>Chat, RAG, job post, JD/resume upload, role match, option chips</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>Candidate 360</td><td>Journey, rounds, interview history, skill-level and role-match charts</td><td><span class="pill ok">Implemented</span></td></tr>
+        <tr><td>Client / company CRM</td><td>Companies, contacts, deals and account notes</td><td><span class="pill plan">Roadmap</span></td></tr>
+        <tr><td>Outreach sequences</td><td>Email, LinkedIn, SMS campaigns</td><td><span class="pill plan">Roadmap</span></td></tr>
+        <tr><td>Hiring manager portal</td><td>Client review, structured feedback, submissions</td><td><span class="pill plan">Roadmap</span></td></tr>
+        <tr><td>Billing and placements</td><td>Invoices, commissions, contractor timesheets</td><td><span class="pill plan">Roadmap</span></td></tr>
+        <tr><td>Calendar and video</td><td>Google/Outlook calendar and meeting links</td><td><span class="pill partial">Partial — local schedule only</span></td></tr>
+        <tr><td>Workflow automation builder</td><td>No-code trigger/action recipes</td><td><span class="pill partial">Partial — assistant actions and follow-up scheduler</span></td></tr>
+      </tbody>
+    </table>
+    <p>The current product is an internal hiring CRM: jobs, candidates, matching, pipeline, interviews, follow-ups and an HR assistant. Agency revenue features from Recruit CRM are future scope.</p>
+  </section>
+
+  <section class="section">
+    <h2>3. High-level design</h2>
+    <p>The recruiter works in the browser. The UI calls a JWT-protected REST API. Spring Boot reads and writes MySQL, stores uploaded files, ranks candidates in process, and optionally asks a local or hosted LLM. Date answers and job posted dates come from the server clock.</p>
+    <img class="diagram" src="../diagrams/00-start-here.svg" alt="Where the UI and API run"/>
+    <img class="diagram" src="../diagrams/11-hld-basic.svg" alt="Basic HLD"/>
+    <img class="diagram" src="../diagrams/01-hld-context.svg" alt="HLD system context"/>
+    <img class="diagram" src="../diagrams/02-hld-containers.svg" alt="HLD runtime containers"/>
+    <h3>Design principles</h3>
+    <ul>
+      <li>Java owns business rules. Python is optional and offline.</li>
+      <li>Matching stays explainable: skills, experience and location are visible.</li>
+      <li>The assistant uses live hiring data. It does not invent a hiring decision.</li>
+      <li>When a required field is missing, the assistant asks with options.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>4. UI architecture</h2>
+    <p>The React 18 application uses Vite, React Router, Axios and Apache ECharts. Private routes sit behind JWT session state. The shell provides navigation, candidate search, job creation and a direct path into the assistant.</p>
+    <img class="diagram" src="../diagrams/13-ui-basic.svg" alt="Basic UI architecture"/>
+    <img class="diagram" src="../diagrams/03-ui-architecture.svg" alt="UI architecture"/>
+    <table>
+      <thead><tr><th>Surface</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td>Dashboard</td><td>Hiring KPIs, meetings, follow-up attention, assistant entry</td></tr>
+        <tr><td>Jobs</td><td>Open roles, posted date, match and ask-assistant actions</td></tr>
+        <tr><td>Candidates / profile</td><td>Search, resume upload, skill map, role match, rounds, interviews</td></tr>
+        <tr><td>Matching / pipeline</td><td>Ranked fit and stage movement</td></tr>
+        <tr><td>Interviews / follow-ups</td><td>Schedule, feedback, overdue queue</td></tr>
+        <tr><td>AI Assistant</td><td>Chat desk for match levels, scheduling, screening and follow-ups</td></tr>
+        <tr><td>Email Assistant / Initial Screen</td><td>Screening invites and typed JD interview evaluation</td></tr>
+        <tr><td>Analytics / insights</td><td>Funnel, drop-off and model health</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>5. Backend architecture</h2>
+    <p>Spring Boot 3 on Java 21 exposes `/api/v1`. Controllers stay thin. Services own hiring rules. Repositories use JPA. Flyway applies schema. ONNX Runtime loads the ranking model inside the same process.</p>
+    <img class="diagram" src="../diagrams/14-backend-basic.svg" alt="Basic backend architecture"/>
+    <img class="diagram" src="../diagrams/04-backend-architecture.svg" alt="Backend architecture"/>
+    <h3>Main modules</h3>
+    <ul>
+      <li>AuthService and JWT filter for stateless login</li>
+      <li>JobService, CandidateService, ApplicationService, InterviewService, FollowUpService</li>
+      <li>MatchingService, RuleBasedMatcher, OnnxMatchPredictor, ModelTrainingService</li>
+      <li>ResumeService for document text extraction</li>
+      <li>ScreeningService for JD validation, journey and insight</li>
+      <li>InitialScreenAgentService for typed JD interviews and candidate updates</li>
+      <li>EmailAssistantService for screening invite checks and local outbox or SMTP</li>
+      <li>AssistantService, RagIndexService and LlmGateway for HR desk operations, match levels and scheduling</li>
+      <li>FollowUpScheduler for overdue visibility</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>6. Low-level design</h2>
+    <h3>6.1 Assistant request path</h3>
+    <p>A chat turn may be a question, a confirmed option, or a file. The HR desk handles match levels, interview scheduling, stage moves, screening emails and follow-ups before any LLM call. A yes or can-you-schedule reply runs the pending action. Other hiring questions retrieve RAG chunks and ask the LLM for a short grounded reply. Writes go through the same domain services used by the UI.</p>
+    <img class="diagram" src="../diagrams/12-lld-basic.svg" alt="Basic LLD"/>
+    <img class="diagram" src="../diagrams/05-lld-assistant.svg" alt="LLD assistant path"/>
+    <h3>6.2 Matching and learning</h3>
+    <p>The rule engine scores skills 60%, experience 25% and location 15%. Eight features feed the logistic model. Final rank is 70% rule score and 30% model probability. Recruiter outcomes become training feedback. After committed hiring-data changes, Java retrains and reloads ONNX.</p>
+    <img class="diagram" src="../diagrams/06-lld-matching.svg" alt="LLD matching loop"/>
+  </section>
+
+  <section class="section">
+    <h2>7. Workflows</h2>
+    <h3>7.1 Hiring workflow</h3>
+    <p>A recruiter posts a job, sources or uploads candidates, reviews ranked matches, starts the initial screen, schedules interviews, and records the human decision. Follow-ups and insights keep the queue moving.</p>
+    <img class="diagram" src="../diagrams/07-hiring-workflow.svg" alt="Hiring workflow"/>
+    <h3>7.2 Assistant HR workflow</h3>
+    <p>The assistant behaves like an HR desk. It answers from the live clock and live records, posts jobs with the server date, uploads files, compares role fit, and asks the recruiter to choose when the next write is ambiguous.</p>
+    <img class="diagram" src="../diagrams/08-assistant-workflow.svg" alt="Assistant workflow"/>
+    <table>
+      <thead><tr><th>Recruiter action</th><th>System behavior</th></tr></thead>
+      <tbody>
+        <tr><td>Ask “what the date?”</td><td>Return the live server date and time. Do not ask the small LLM to invent a date.</td></tr>
+        <tr><td>Post a job with a description</td><td>Parse title, skills, location and experience. Save OPEN. Stamp createdAt. Offer screening.</td></tr>
+        <tr><td>Upload a JD</td><td>Read the file, draft the role, ask to post or screen only.</td></tr>
+        <tr><td>Upload a resume</td><td>Extract profile, score open roles, show a match chart, ask to save or apply.</td></tr>
+        <tr><td>Ask for jobs or candidates</td><td>Fetch live lists with match level and show clickable cards.</td></tr>
+        <tr><td>Ask for match level</td><td>Score every active candidate and return STRONG, REVIEW or WEAK.</td></tr>
+        <tr><td>Schedule an interview</td><td>Confirm the candidate and role, then create the interview and move the application to Interview.</td></tr>
+        <tr><td>Complete or create a follow-up</td><td>Update MySQL after the recruiter confirms when more than one task matches.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>8. Data, security and runtime</h2>
+    <img class="diagram" src="../diagrams/09-data-model.svg" alt="Data model"/>
+    <h3>Security</h3>
+    <ul>
+      <li>JWT bearer tokens, BCrypt password hashes, recruiter and admin roles</li>
+      <li>CORS limited to local UI origins</li>
+      <li>Upload limit 5 MB; PDF, DOCX and TXT only</li>
+      <li>Consent flag blocks contact and application when missing</li>
+    </ul>
+    <h3>Runtime map</h3>
+    <table>
+      <thead><tr><th>Component</th><th>Default</th><th>Local alternate</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend</td><td>http://localhost:5173</td><td>http://localhost:5174</td></tr>
+        <tr><td>Backend</td><td>http://localhost:8080</td><td>http://localhost:8088</td></tr>
+        <tr><td>MySQL</td><td>localhost:3306</td><td>same</td></tr>
+        <tr><td>Ollama</td><td>http://127.0.0.1:11434</td><td>same</td></tr>
+        <tr><td>Swagger</td><td>/swagger-ui.html</td><td>same host as backend</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>9. Future plan and AI ideas</h2>
+    <p>The next architecture keeps the same guardrail: AI prepares, ranks, drafts and reminds. A recruiter confirms every hire, reject, send and client submission.</p>
+    <img class="diagram" src="../diagrams/10-future-ai.svg" alt="Future AI roadmap"/>
+    <table>
+      <thead><tr><th>Horizon</th><th>AI idea</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Near term</td><td>Stronger local chat model with the same RAG contract</td><td>Better open questions without changing hiring ownership</td></tr>
+        <tr><td>Near term</td><td>Resume Intelligence Agent</td><td>Cleaner skill levels, duplicate detection, profile completion</td></tr>
+        <tr><td>Near term</td><td>JD Quality Reviewer</td><td>Flag missing skills, experience and location before a job is posted</td></tr>
+        <tr><td>Mid term</td><td>Interview Copilot</td><td>Suggest slots, question banks and structured notes</td></tr>
+        <tr><td>Mid term</td><td>Follow-up Writer</td><td>Draft candidate emails; recruiter approves send</td></tr>
+        <tr><td>Mid term</td><td>Candidate Rediscovery</td><td>Surface past applicants when a similar job opens</td></tr>
+        <tr><td>Later</td><td>Hiring manager portal and submission agent</td><td>Share shortlists and collect client feedback</td></tr>
+        <tr><td>Later</td><td>Fairness monitor</td><td>Watch score drift and keep protected attributes out of ranking</td></tr>
+        <tr><td>Later</td><td>Agency CRM extensions</td><td>Companies, contacts, submissions and placement tracking</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Future agents should call the same domain services, write an activity record, and stop for approval whenever the action contacts a person or changes a hiring stage.</div>
+  </section>
+
+  <section class="section">
+    <h2>10. How to run</h2>
+    <p>Full commands live in the project README and in this folder’s README. The short path is:</p>
+    <ol>
+      <li>Start MySQL and create the <code>smart_recruit_assistant</code> database.</li>
+      <li>Start the Spring Boot API from the <code>backend</code> folder.</li>
+      <li>Start the React UI from the <code>frontend</code> folder.</li>
+      <li>Or run <code>./scripts/start-local.sh</code> from the project root.</li>
+      <li>Optional: start Ollama and pull <code>llama3.2:1b</code>.</li>
+      <li>Sign in as <code>alea@smartrecruit.local</code> / <code>Password123!</code>.</li>
+    </ol>
+    <p class="footer">SmartRecruitAssistant architecture dossier · HLD, LLD, workflows, Recruit CRM coverage and AI roadmap · 14 December 2026</p>
+  </section>
+</body>
+</html>

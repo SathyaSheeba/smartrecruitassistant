@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2a44"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1f2a44" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="680" fill="#f7f9fc"/>
+  <text x="40" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2a44">UI architecture</text>
+  <rect x="40" y="70" width="200" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="140.0" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">LoginPage</text><text x="140.0" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">JWT session</text>
+
+  <rect x="280" y="70" width="780" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="670.0" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">AppLayout</text><text x="670.0" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Sidebar, search, create job, ask assistant</text>
+
+  <rect x="40" y="180" width="200" height="80" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="140.0" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">AuthContext</text><text x="140.0" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">token + user</text>
+
+  <rect x="260" y="180" width="220" height="80" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="370.0" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">WorkspaceContext</text><text x="370.0" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">job modal + toast</text>
+
+  <rect x="500" y="180" width="220" height="80" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="610.0" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Axios client</text><text x="610.0" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Bearer interceptor</text>
+
+  <rect x="740" y="180" width="320" height="80" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="900.0" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">ECharts</text><text x="900.0" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">dashboard and profile charts</text>
+
+  <rect x="40" y="300" width="150" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="115.0" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Dashboard</text>
+
+  <rect x="205" y="300" width="140" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="275.0" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Jobs</text>
+
+  <rect x="360" y="300" width="150" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="435.0" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Candidates</text>
+
+  <rect x="525" y="300" width="140" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="595.0" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Matching</text>
+
+  <rect x="680" y="300" width="140" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="750.0" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Pipeline</text>
+
+  <rect x="835" y="300" width="225" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="947.5" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">AI Assistant</text><text x="947.5" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">HR desk</text>
+
+  <rect x="40" y="390" width="140" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="110.0" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Interviews</text>
+
+  <rect x="195" y="390" width="140" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="265.0" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Follow-ups</text>
+
+  <rect x="350" y="390" width="120" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="410.0" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Email</text>
+
+  <rect x="485" y="390" width="170" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="570.0" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Initial Screen</text>
+
+  <rect x="670" y="390" width="140" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="740.0" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Analytics</text>
+
+  <rect x="825" y="390" width="235" height="70" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="942.5" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">AI Insights</text>
+
+  <rect x="40" y="500" width="320" height="120" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="200.0" y="528" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Candidate profile</text><text x="200.0" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Skill map, match level, rounds</text>
+
+  <rect x="390" y="500" width="320" height="120" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="550.0" y="528" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Assistant page</text><text x="550.0" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Chat, match levels, schedule</text>
+
+  <rect x="740" y="500" width="320" height="120" rx="16" fill="#ffffff" stroke="#2f6bff" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="900.0" y="528" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2a44">Initial Screen page</text><text x="900.0" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6478">Typed JD interview + evaluation</text>
+<line x1="240" y1="105" x2="280" y2="105" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="140" y1="150" x2="140" y2="180" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/><line x1="670" y1="140" x2="610" y2="180" stroke="#1f2a44" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>
